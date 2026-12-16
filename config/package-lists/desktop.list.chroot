@@ -1,0 +1,10 @@
+# heverOS - desktop environment
+task-gnome-desktop
+gdm3
+
+# Applications
+firefox-esr
+
+# Installer (Calamares)
+calamares
+calamares-settings-debian

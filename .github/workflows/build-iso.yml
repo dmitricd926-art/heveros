@@ -1,0 +1,53 @@
+name: Build ISO
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - name: Install live-build
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y live-build git ca-certificates
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Enable heverOS apt repository
+        run: |
+          REPO_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          SRC=config/includes.chroot/etc/apt/sources.list.d/heveros.list.disabled
+          if [ -f "$SRC" ]; then
+            sed -i "s|REPO_URL_PLACEHOLDER|${REPO_URL}|g" "$SRC"
+            mv "$SRC" "${SRC%.disabled}"
+          fi
+
+      - name: Build ISO
+        run: sh build.sh
+
+      - name: Prepare artifacts
+        run: |
+          mkdir -p out
+          cp live-image-amd64.hybrid.iso out/heveros-0.1-hever-amd64.iso
+          cd out
+          sha256sum heveros-0.1-hever-amd64.iso > SHA256SUMS
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: heveros-iso
+          path: out/
+          if-no-files-found: error
+          retention-days: 14

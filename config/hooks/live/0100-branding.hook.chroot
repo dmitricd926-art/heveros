@@ -1,0 +1,31 @@
+#!/bin/sh
+# heverOS branding and identity. Runs inside the chroot during the build.
+set -e
+
+cat > /usr/lib/os-release <<'EOF'
+PRETTY_NAME="heverOS 0.1 (hever)"
+NAME="heverOS"
+VERSION_ID="0.1"
+VERSION="0.1 (hever)"
+VERSION_CODENAME=hever
+ID=heveros
+ID_LIKE=debian
+LOGO=heveros-logo
+HOME_URL="https://github.com/dmitricd926-art/heveros"
+SUPPORT_URL="https://github.com/dmitricd926-art/heveros/blob/main/README.md"
+BUG_REPORT_URL="https://github.com/dmitricd926-art/heveros/issues"
+EOF
+
+# On Debian /etc/os-release is a symlink to /usr/lib/os-release.
+cat > /etc/lsb-release <<'EOF'
+DISTRIB_ID=heverOS
+DISTRIB_RELEASE=0.1
+DISTRIB_CODENAME=hever
+DISTRIB_DESCRIPTION="heverOS 0.1 (hever)"
+EOF
+
+cat > /etc/issue <<'EOF'
+heverOS 0.1 \n \l
+EOF
+
+echo heveros > /etc/hostname

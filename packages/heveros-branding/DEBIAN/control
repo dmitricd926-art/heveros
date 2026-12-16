@@ -1,0 +1,8 @@
+Package: heveros-branding
+Version: 0.1.0
+Architecture: all
+Maintainer: heverOS Project <team@example.org>
+Section: misc
+Priority: optional
+Description: heverOS branding assets
+ Fox logo, default wallpapers and GNOME desktop defaults for heverOS.

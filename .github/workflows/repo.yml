@@ -1,0 +1,76 @@
+name: Publish apt repository
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/**'
+      - '.github/workflows/repo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    env:
+      GPG_PRIVATE_KEY: ${{ secrets.HEVEROS_GPG_PRIVATE_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apt-utils dpkg-dev gnupg
+
+      - name: Build packages
+        run: |
+          mkdir -p dist/pool/main
+          chmod 0755 packages/*/DEBIAN/postinst 2>/dev/null || true
+          dpkg-deb --root-owner-group --build packages/heveros-branding \
+            dist/pool/main/heveros-branding_0.1.0_all.deb
+
+      - name: Generate repository metadata
+        run: |
+          mkdir -p dist/dists/trixie/main/binary-amd64
+          apt-ftparchive packages dist/pool > dist/dists/trixie/main/binary-amd64/Packages
+          gzip -9kf dist/dists/trixie/main/binary-amd64/Packages
+          apt-ftparchive \
+            -o APT::FTPArchive::Release::Origin=heverOS \
+            -o APT::FTPArchive::Release::Label=heverOS \
+            -o APT::FTPArchive::Release::Suite=trixie \
+            -o APT::FTPArchive::Release::Codename=trixie \
+            -o APT::FTPArchive::Release::Architectures=amd64 \
+            -o APT::FTPArchive::Release::Components=main \
+            release dist/dists/trixie > dist/dists/trixie/Release
+          cat > dist/index.html <<EOF
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>heverOS apt repository</title>
+          <h1>heverOS apt repository</h1>
+          <p>deb [trusted=yes] https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/} trixie main</p>
+          EOF
+
+      - name: Sign repository
+        if: env.GPG_PRIVATE_KEY != ''
+        run: |
+          export GNUPGHOME="$(mktemp -d)"
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+          KEY_ID=$(gpg --list-secret-keys --with-colons | awk -F: '/^sec:/ {print $5; exit}')
+          gpg --batch --yes --local-user "$KEY_ID" --armor --detach-sign \
+            -o dist/dists/trixie/InRelease dist/dists/trixie/Release
+          gpg --batch --yes --local-user "$KEY_ID" --clearsign \
+            -o dist/dists/trixie/Release.gpg dist/dists/trixie/Release
+          gpg --export "$KEY_ID" > dist/heveros-archive-keyring.gpg
+          gpg --export --armor "$KEY_ID" > dist/heveros-archive-keyring.asc
+
+      - name: Publish to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          user_name: heverOS CI
+          user_email: ci@users.noreply.github.com

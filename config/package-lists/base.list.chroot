@@ -1,0 +1,23 @@
+# heverOS - base live system
+live-boot
+live-config
+live-config-systemd
+sudo
+locales
+console-setup
+keyboard-configuration
+tzdata
+network-manager
+network-manager-gnome
+ca-certificates
+curl
+wget
+openssh-client
+rsync
+nano
+vim
+less
+htop
+git
+pciutils
+usbutils

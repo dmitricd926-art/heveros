@@ -1,0 +1,5 @@
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/heveros/heveros-wallpaper.svg'
+picture-uri-dark='file:///usr/share/backgrounds/heveros/heveros-wallpaper.svg'
+picture-options='zoom'
+primary-color='#1b1b2f'

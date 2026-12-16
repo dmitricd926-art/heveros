@@ -1,0 +1,4 @@
+# heverOS package repository (GitHub Pages).
+# Local builds ship this file disabled until the repository URL is known.
+# The CI ISO build replaces REPO_URL_PLACEHOLDER and removes the .disabled suffix.
+deb [trusted=yes] REPO_URL_PLACEHOLDER trixie main

@@ -1,0 +1,6 @@
+# Wi-Fi / GPU firmware (requires the non-free-firmware area in auto/config)
+firmware-linux-free
+firmware-iwlwifi
+firmware-realtek
+firmware-amd-graphics
+firmware-intel-sound

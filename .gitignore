@@ -1,0 +1,30 @@
+# live-build generated state
+/binary/
+/cache/
+/chroot/
+/config/binary
+/config/binary_*
+/config/bootstrap
+/config/bootstrap_*
+/config/build
+/config/chroot
+/config/chroot_*
+/config/common
+/config/common_*
+/config/source
+/config/source_*
+
+# local package staging and repository output
+/config/packages.chroot/
+/dist/
+packages/*.deb
+
+# build output
+*.iso
+*.hybrid.iso
+*.img
+*.log
+
+# OS cruft
+.DS_Store
+Thumbs.db

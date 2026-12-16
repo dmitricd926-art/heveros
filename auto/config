@@ -1,0 +1,18 @@
+#!/bin/sh
+# heverOS build configuration.
+# Executed automatically by `lb config` (see build.sh and CI workflow).
+set -e
+
+lb config noauto \
+    --mode debian \
+    --distribution trixie \
+    --architectures amd64 \
+    --binary-images iso-hybrid \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --apt-indices false \
+    --checksums sha256 \
+    --bootappend-live "boot=live components hostname=heveros username=user locales=ru_RU.UTF-8,en_US.UTF-8 keyboard-layouts=us,ru timezone=Europe/Moscow" \
+    --iso-application "heverOS 0.1 (hever)" \
+    --iso-publisher "heverOS Project; https://github.com/dmitricd926-art/heveros" \
+    --iso-volume "HEVEROS" \
+    "$@"
