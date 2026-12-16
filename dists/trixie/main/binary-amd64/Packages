@@ -1,0 +1,15 @@
+Package: heveros-branding
+Architecture: all
+Version: 0.1.0
+Priority: optional
+Section: misc
+Maintainer: heverOS Project <team@example.org>
+Filename: dist/pool/main/heveros-branding_0.1.0_all.deb
+Size: 1830
+MD5sum: a9e15b27ecc02b719312ce071948396e
+SHA1: 47b21eb9a02055c338135df3c98dcf3013c0d7d2
+SHA256: 008d2805a5e85d742094b238b313fe8ebed3c5c2c9fe28dc5f84663dbd98dbee
+SHA512: 1aaf0c2cd5cb64a983faac3c1944687e3f6c0d34cadf84927604600a746c283d89339c0b9f3bd4d91265c1232268bf4624691df0f5bf7c11c2350780f71f4ce4
+Description: heverOS branding assets
+ Fox logo, default wallpapers and GNOME desktop defaults for heverOS.
+
