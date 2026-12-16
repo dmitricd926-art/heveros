@@ -9,6 +9,7 @@ lb config noauto \
     --architectures amd64 \
     --binary-images iso-hybrid \
     --archive-areas "main contrib non-free non-free-firmware" \
+    --apt-options "--yes --allow-downgrades -o Acquire::Retries=5" \
     --apt-indices false \
     --debian-installer none \
     --checksums sha256 \
