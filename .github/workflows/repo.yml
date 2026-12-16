@@ -35,16 +35,19 @@ jobs:
       - name: Generate repository metadata
         run: |
           mkdir -p dist/dists/trixie/main/binary-amd64
-          apt-ftparchive packages dist/pool > dist/dists/trixie/main/binary-amd64/Packages
-          gzip -9kf dist/dists/trixie/main/binary-amd64/Packages
-          apt-ftparchive \
-            -o APT::FTPArchive::Release::Origin=heverOS \
-            -o APT::FTPArchive::Release::Label=heverOS \
-            -o APT::FTPArchive::Release::Suite=trixie \
-            -o APT::FTPArchive::Release::Codename=trixie \
-            -o APT::FTPArchive::Release::Architectures=amd64 \
-            -o APT::FTPArchive::Release::Components=main \
-            release dist/dists/trixie > dist/dists/trixie/Release
+          (
+            cd dist
+            apt-ftparchive packages pool > dists/trixie/main/binary-amd64/Packages
+            gzip -9kf dists/trixie/main/binary-amd64/Packages
+            apt-ftparchive \
+              -o APT::FTPArchive::Release::Origin=heverOS \
+              -o APT::FTPArchive::Release::Label=heverOS \
+              -o APT::FTPArchive::Release::Suite=trixie \
+              -o APT::FTPArchive::Release::Codename=trixie \
+              -o APT::FTPArchive::Release::Architectures=amd64 \
+              -o APT::FTPArchive::Release::Components=main \
+              release dists/trixie > dists/trixie/Release
+          )
           cat > dist/index.html <<EOF
           <!doctype html>
           <meta charset="utf-8">

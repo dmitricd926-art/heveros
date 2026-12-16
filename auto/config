@@ -10,6 +10,7 @@ lb config noauto \
     --binary-images iso-hybrid \
     --archive-areas "main contrib non-free non-free-firmware" \
     --apt-indices false \
+    --debian-installer none \
     --checksums sha256 \
     --bootappend-live "boot=live components hostname=heveros username=user locales=ru_RU.UTF-8,en_US.UTF-8 keyboard-layouts=us,ru timezone=Europe/Moscow" \
     --iso-application "heverOS 0.1 (hever)" \
