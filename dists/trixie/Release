@@ -1,23 +1,23 @@
 Architectures: amd64
 Codename: trixie
 Components: main
-Date: Wed, 16 Dec 2026 09:40:53 +0000
+Date: Wed, 16 Dec 2026 10:13:21 +0000
 Label: heverOS
 Origin: heverOS
 Suite: trixie
 MD5Sum:
- 6c825e78aab78b6b0ed7d41ee04df0ab              138 Release
- 98c48fddba8317eabde4fe04241872a9              612 main/binary-amd64/Packages
- 0424563f57a1d7d73c841f1ccff2e9ef              449 main/binary-amd64/Packages.gz
+ 8a1a7122fd1d7a8bd913a4ecad655035              138 Release
+ 43df6b01669fdd80e46630e9eee07a47              607 main/binary-amd64/Packages
+ 2d01b960c0e91d6ab4a6cdd6898125e1              445 main/binary-amd64/Packages.gz
 SHA1:
- 985b999eda182bfc1f5d39c4e31472901263ebfa              138 Release
- 26c2d961010c61cd74d005f67bd0a572b0654287              612 main/binary-amd64/Packages
- 2e86c67ece478d309a5e0642a6c847dbea41c4df              449 main/binary-amd64/Packages.gz
+ 720db25e832bdd51f99cfb92a377be26ba808260              138 Release
+ 868686473dce1f0ea8f366db66dee1a32b55ab64              607 main/binary-amd64/Packages
+ 67f3e7092aaccbf1b44e9bc1e4db91fb0d71b900              445 main/binary-amd64/Packages.gz
 SHA256:
- 308e2e04fa5ce376be58fcb75517c55d3e82e235746c6d95f233c9d907932555              138 Release
- 939adbd635a60251982cc9d5157122c7f0f9bf3f3f748b8422354ce523b6bbf5              612 main/binary-amd64/Packages
- c43d7a96e2f5d56af69e6de1635ab60ebfbf30f85d0a4ad03bd12d4dd692076e              449 main/binary-amd64/Packages.gz
+ 338fb573b4e33031b8a19a38a72d26278c35c8ba9dd4da8e2189c6ca2ff01c95              138 Release
+ a736a41e6cfdf05523fd314356ad7f0d4dabf0e1d7b21f5059bd483017046afe              607 main/binary-amd64/Packages
+ 2b221c03e6ea98589bc76fc358d736f7e11193eccfa25c02fe49f42d9b2e3791              445 main/binary-amd64/Packages.gz
 SHA512:
- 562e082897a8628a74261374c3bb5cf434f2c78a1bb98567c4ee39df6a8b6e4bb4cba833742e15ed744788ef56348fd9a86324ba6ceb41ff032de2b15d302902              138 Release
- e54fcfef8522e1b1c31b327a396c373d4bbba4b6f63f876c164e237410528bb08d8bfec6746f9e6559c5efa814d791b78e8e187793fc760747ee92d9b4cbeb42              612 main/binary-amd64/Packages
- c1f9d2b3c2184870354bde0ebe276ebadb60fb4c5a1bec6a35808c23fd89249a45f32db7867a7c857670c05cb1b4a28ee8dec9156de731ce441719cd0ad13e22              449 main/binary-amd64/Packages.gz
+ 8a42003763fce48f3557d358672cc9d3b8cd100f0e832b3beb3d2f881fbcf26d4ce2cc7b27c07c49f83673d99755cea0e440b0d112be7035caf456f9f0020956              138 Release
+ b2d4f24510f59abee1dc1c7192e24b8385cc183914c8cc1d5b64d03699207c3a9d673bc0bdfc6407722f4f90ecd9a219c8189e80e671abc20b631769e4b5a46f              607 main/binary-amd64/Packages
+ 2c78db9c44540ef12b7acd8d8476fd454810417fa982dabe67f2a433c79fdc699ec9e66e03e54ff82c656341a7f57212292a299912422e8a085a1547817ce999              445 main/binary-amd64/Packages.gz
