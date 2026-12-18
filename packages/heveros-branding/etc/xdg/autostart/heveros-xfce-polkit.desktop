@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PolicyKit Authentication Agent
+Comment=PolicyKit agent for XFCE (needed by pkexec and Calamares)
+Exec=/usr/bin/lxpolkit
+Icon=dialog-password
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

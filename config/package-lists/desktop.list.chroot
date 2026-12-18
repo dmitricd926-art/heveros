@@ -1,9 +1,47 @@
-# heverOS - desktop environment
+# heverOS - desktop environments
+# GNOME is the default session; GDM3 is the only display manager.
 task-gnome-desktop
 gdm3
+gnome-backgrounds
+gnome-software
+gnome-software-plugin-flatpak
+gnome-software-plugin-fwupd
+
+# KDE Plasma (no sddm / kde-standard: avoids extra display managers and mail apps)
+plasma-desktop
+plasma-workspace
+kwin-x11
+plasma-nm
+plasma-pa
+powerdevil
+systemsettings
+kde-config-screenlocker
+kde-spectacle
+dolphin
+konsole
+kate
+ark
+gwenview
+okular
+kcalc
+kdeconnect
+plasma-discover
+plasma-discover-backend-flatpak
+plasma-discover-backend-fwupd
+kde-config-flatpak
+plasma-welcome
+
+# XFCE (no lightdm)
+xfce4
+xfce4-goodies
+thunar-volman
+xfce4-notifyd
+xfce4-power-manager
+lxpolkit
 
 # Applications
 firefox-esr
+firefox-esr-l10n-ru
 
 # Installer (Calamares)
 calamares

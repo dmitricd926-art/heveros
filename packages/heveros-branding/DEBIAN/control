@@ -1,8 +1,12 @@
 Package: heveros-branding
-Version: 0.1.0
+Version: 0.2.0
 Architecture: all
 Maintainer: heverOS Project <team@example.org>
 Section: misc
 Priority: optional
-Description: heverOS branding assets
- Fox logo, default wallpapers and GNOME desktop defaults for heverOS.
+Depends: zenity
+Recommends: fastfetch, yad
+Description: heverOS branding assets and desktop integration
+ Fox logo, wallpapers, welcome app, Calamares, Plymouth, GRUB, GDM,
+ KDE Plasma and XFCE theming plus Russian desktop defaults for
+ heverOS 0.2 (hever), based on Debian 13 (trixie).

@@ -1,0 +1,77 @@
+# heverOS - features, applications and branding helpers
+
+# Flatpak applications (Flathub remote is shipped in /etc/flatpak/remotes.d)
+flatpak
+
+# Multimedia and codecs
+ffmpeg
+libavcodec-extra
+gstreamer1.0-libav
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+gstreamer1.0-pulseaudio
+vlc
+vlc-l10n
+mpv
+
+# LibreOffice with Russian localization and spell checking
+libreoffice
+libreoffice-gtk3
+libreoffice-gnome
+libreoffice-kf6
+libreoffice-style-breeze
+libreoffice-l10n-ru
+libreoffice-help-ru
+hunspell-ru
+mythes-ru
+hyphen-ru
+
+# Fonts
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-liberation
+fonts-jetbrains-mono
+fonts-dejavu-core
+fonts-crosextra-carlito
+fonts-crosextra-caladea
+
+# System utilities
+fastfetch
+btop
+timeshift
+gparted
+zenity
+yad
+blueman
+bluez
+cups
+system-config-printer
+print-manager
+qemu-guest-agent
+spice-vdagent
+xdg-user-dirs
+xdg-user-dirs-gtk
+xdg-utils
+bash-completion
+ufw
+gufw
+unzip
+zip
+7zip
+p7zip-full
+tree
+file-roller
+gnome-disk-utility
+seahorse
+evince
+simple-scan
+cheese
+
+# Branding build helpers (used by the chroot hook and live-build splash)
+librsvg2-bin
+grub-common
+
+# Live boot theme
+plymouth
+plymouth-label
+plymouth-themes

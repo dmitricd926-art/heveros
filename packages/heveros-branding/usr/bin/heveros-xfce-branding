@@ -1,0 +1,36 @@
+#!/bin/sh
+# Applies the heverOS wallpaper to every XFCE desktop/monitor.
+# Started from XDG autostart (OnlyShowIn=XFCE) on every XFCE login.
+case ":${XDG_CURRENT_DESKTOP}:" in
+    *:XFCE:*|*:xfce:*) ;;
+    *) exit 0 ;;
+esac
+
+IMG="/usr/share/backgrounds/heveros/heveros-wallpaper-1920x1080.png"
+[ -f "$IMG" ] || exit 0
+command -v xfconf-query >/dev/null 2>&1 || exit 0
+
+# Wait briefly until xfdesktop has created its backdrop properties.
+PROPS=""
+i=0
+while [ "$i" -lt 20 ]; do
+    PROPS="$(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/backdrop/' | grep '/last-image$' || true)"
+    [ -n "$PROPS" ] && break
+    i=$((i + 1))
+    sleep 0.5
+done
+
+if [ -z "$PROPS" ]; then
+    PROPS="/backdrop/screen0/monitor0/workspace0/last-image"
+fi
+
+printf '%s\n' "$PROPS" | while IFS= read -r prop; do
+    [ -n "$prop" ] || continue
+    xfconf-query -c xfce4-desktop -p "$prop" -s "$IMG" 2>/dev/null || \
+        xfconf-query -c xfce4-desktop -p "$prop" -n -t string -s "$IMG" 2>/dev/null || true
+    style="${prop%/last-image}/image-style"
+    xfconf-query -c xfce4-desktop -p "$style" -s 5 2>/dev/null || \
+        xfconf-query -c xfce4-desktop -p "$style" -n -t int -s 5 2>/dev/null || true
+done
+
+exit 0

@@ -1,0 +1,87 @@
+#!/bin/sh
+# heverOS welcome window: branding, system info and Calamares installer.
+# Autostart uses --autostart and stays silent on an installed system.
+
+AUTOSTART=0
+[ "${1:-}" = "--autostart" ] && AUTOSTART=1
+
+if [ -r /etc/os-release ]; then
+    # shellcheck disable=SC1091
+    . /etc/os-release
+fi
+VER="${VERSION_ID:-0.2}"
+TITLE="heverOS ${VER} «hever»"
+LOGO="/usr/share/heveros/logo-256.png"
+export LC_ALL=ru_RU.UTF-8
+export LANG=ru_RU.UTF-8
+export LANGUAGE=ru
+
+HAVE_ZENITY=0
+command -v zenity >/dev/null 2>&1 && HAVE_ZENITY=1
+
+LIVE=0
+if grep -q 'boot=live' /proc/cmdline 2>/dev/null; then
+    LIVE=1
+fi
+
+DE_NAME="${XDG_CURRENT_DESKTOP:-неизвестно}"
+KERNEL="$(uname -r)"
+MEM="$(awk '/MemTotal/ {printf "%.1f ГБ", $2/1048576}' /proc/meminfo 2>/dev/null || true)"
+
+show_info() {
+    if [ "$HAVE_ZENITY" = 1 ]; then
+        zenity --info --title="$TITLE" --window-icon="$LOGO" --width=540 \
+            --ok-label="Закрыть" \
+            --text="<b>heverOS ${VER} «hever»</b>\n\nЯдро Linux: ${KERNEL}\nРабочий стол: ${DE_NAME}\nОперативная память: ${MEM}\n\nДистрибутив на базе Debian 13 (trixie).\nРабочие столы: GNOME, KDE Plasma и XFCE.\nСайт: https://github.com/dmitricd926-art/heveros" || true
+    fi
+}
+
+if [ "$LIVE" = 0 ]; then
+    # Installed system: silent when launched by autostart, info dialog when clicked.
+    [ "$AUTOSTART" = 1 ] && exit 0
+    show_info
+    exit 0
+fi
+
+# On the live image avoid showing the autostart dialog twice.
+if [ "$AUTOSTART" = 1 ] && [ "${HEVEROS_WELCOME_FORCE:-0}" != "1" ]; then
+    LOCK="${XDG_RUNTIME_DIR:-/tmp}/heveros-welcome.shown"
+    if [ -e "$LOCK" ]; then
+        exit 0
+    fi
+    touch "$LOCK" 2>/dev/null || true
+fi
+
+if [ "$HAVE_ZENITY" = 0 ]; then
+    exit 0
+fi
+
+launch_installer() {
+    zenity --question --title="$TITLE" --window-icon="$LOGO" --width=560 \
+        --ok-label="Установить" --cancel-label="Отмена" \
+        --text="<b>Установка heverOS на компьютер</b>\n\nЗапустить установщик Calamares?\n\nВнимание: все данные на выбранном диске будут перезаписаны." || return 0
+
+    # XFCE has no built-in polkit agent: start lxpolkit for pkexec.
+    case ":${XDG_CURRENT_DESKTOP}:" in
+        *:XFCE:*|*:xfce:*)
+            if command -v lxpolkit >/dev/null 2>&1 && ! pgrep -x lxpolkit >/dev/null 2>&1; then
+                lxpolkit >/dev/null 2>&1 &
+                sleep 1
+            fi
+            ;;
+    esac
+
+    if [ -x /usr/bin/calamares-install-debian ]; then
+        /usr/bin/calamares-install-debian || true
+    elif command -v pkexec >/dev/null 2>&1; then
+        pkexec calamares || true
+    fi
+}
+
+if zenity --question --title="$TITLE" --window-icon="$LOGO" --width=640 \
+    --ok-label="Установить heverOS" \
+    --cancel-label="Продолжить без установки" \
+    --text="<b>Добро пожаловать в heverOS ${VER} «hever»!</b>\n\nLive-образ на базе Debian 13 (trixie).\nТекущий рабочий стол: ${DE_NAME} (на входе доступны также GNOME, KDE Plasma и XFCE).\nЯдро Linux: ${KERNEL} · ОЗУ: ${MEM}\n\n• Русский и английский языки, раскладка us/ru\n• Firefox ESR, LibreOffice, VLC, Flatpak (Flathub), кодеки\n• Установщик Calamares и фирменное оформление с лисой\n\nУстановить систему на компьютер или продолжить работу с Live-носителя?" 2>/dev/null; then
+    launch_installer
+fi
+exit 0

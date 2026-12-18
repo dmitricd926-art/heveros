@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "heverOS Project"
+            }
+        ],
+        "Description": "heverOS fox look and feel for KDE Plasma",
+        "Id": "org.heveros.desktop",
+        "License": "GPL-2.0+",
+        "Name": "heverOS",
+        "Version": "0.2"
+    },
+    "X-Plasma-APIVersion": "2"
+}

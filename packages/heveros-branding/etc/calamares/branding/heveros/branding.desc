@@ -1,0 +1,39 @@
+---
+componentName:   heveros
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 860px,620px
+windowPlacement: center
+
+strings:
+    productName:         heverOS
+    shortProductName:    heverOS
+    version:             "0.2"
+    shortVersion:        "0.2"
+    versionedName:       "heverOS 0.2 «hever»"
+    shortVersionedName:  "heverOS 0.2"
+    bootloaderEntryName: heverOS
+    productUrl:          https://github.com/dmitricd926-art/heveros
+    supportUrl:          https://github.com/dmitricd926-art/heveros/blob/main/README.md
+    knownIssuesUrl:      https://github.com/dmitricd926-art/heveros/issues
+    releaseNotesUrl:     https://github.com/dmitricd926-art/heveros/blob/main/README.md
+    donateUrl:           https://github.com/dmitricd926-art/heveros
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+
+style:
+   SidebarBackground:    "#1b1b2f"
+   SidebarText:          "#ffffff"
+   SidebarTextCurrent:   "#ffffff"
+   SidebarBackgroundCurrent: "#c25a1f"
+
+slideshowAPI: 2

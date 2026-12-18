@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=heverOS Welcome
+Name[ru]=Добро пожаловать в heverOS
+Comment=heverOS welcome and installer
+Comment[ru]=Приветствие heverOS и запуск установки
+Exec=/usr/bin/heveros-welcome
+Icon=heveros-logo
+Terminal=false
+Categories=System;Utility;
+Keywords=heveros;welcome;install;calamares;

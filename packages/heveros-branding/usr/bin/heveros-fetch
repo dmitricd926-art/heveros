@@ -1,0 +1,11 @@
+#!/bin/sh
+# heverOS fox system info (fastfetch wrapper).
+if command -v fastfetch >/dev/null 2>&1; then
+    exec fastfetch --config /etc/fastfetch/config.jsonc "$@"
+fi
+if [ -r /etc/os-release ]; then
+    . /etc/os-release
+    printf '%s\n' "${PRETTY_NAME:-heverOS}"
+fi
+uname -srm
+exit 0

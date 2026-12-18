@@ -1,0 +1,15 @@
+# heverOS GDM greeter defaults.
+# Installed by the branding hook to /etc/gdm3/greeter.dconf-defaults and
+# compiled into /var/lib/gdm3/greeter-dconf-defaults.
+[org/gnome/login-screen]
+logo='/usr/share/heveros/logo-256.png'
+enable-smartcard-authentication=false
+
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/backgrounds/heveros/heveros-wallpaper-3840x2160.png'
+picture-uri-dark='file:///usr/share/backgrounds/heveros/heveros-wallpaper-3840x2160.png'
+picture-options='zoom'
+primary-color='#1b1b2f'
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'

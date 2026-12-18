@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=heverOS XFCE branding
+Comment=Set the heverOS wallpaper in XFCE
+Exec=/usr/bin/heveros-xfce-branding
+Icon=heveros-logo
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

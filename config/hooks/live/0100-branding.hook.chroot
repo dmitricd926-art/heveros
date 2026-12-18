@@ -2,11 +2,12 @@
 # heverOS branding and identity. Runs inside the chroot during the build.
 set -e
 
+# --- OS identity: heverOS 0.2 «hever» ---
 cat > /usr/lib/os-release <<'EOF'
-PRETTY_NAME="heverOS 0.1 (hever)"
+PRETTY_NAME="heverOS 0.2 (hever)"
 NAME="heverOS"
-VERSION_ID="0.1"
-VERSION="0.1 (hever)"
+VERSION_ID="0.2"
+VERSION="0.2 (hever)"
 VERSION_CODENAME=hever
 ID=heveros
 ID_LIKE=debian
@@ -15,17 +16,127 @@ HOME_URL="https://github.com/dmitricd926-art/heveros"
 SUPPORT_URL="https://github.com/dmitricd926-art/heveros/blob/main/README.md"
 BUG_REPORT_URL="https://github.com/dmitricd926-art/heveros/issues"
 EOF
+ln -sfn ../usr/lib/os-release /etc/os-release
 
-# On Debian /etc/os-release is a symlink to /usr/lib/os-release.
 cat > /etc/lsb-release <<'EOF'
 DISTRIB_ID=heverOS
-DISTRIB_RELEASE=0.1
+DISTRIB_RELEASE=0.2
 DISTRIB_CODENAME=hever
-DISTRIB_DESCRIPTION="heverOS 0.1 (hever)"
+DISTRIB_DESCRIPTION="heverOS 0.2 (hever)"
 EOF
 
 cat > /etc/issue <<'EOF'
-heverOS 0.1 \n \l
+heverOS 0.2 (hever) \n \l
 EOF
 
 echo heveros > /etc/hostname
+
+# --- Allow any display manager on installed systems ---
+rm -f /etc/apt/preferences.d/heveros-no-extra-dm
+
+# --- GDM3 is the only display manager on the live image ---
+mkdir -p /etc/X11
+printf '/usr/sbin/gdm3\n' > /etc/X11/default-display-manager
+
+if [ -f /usr/share/heveros/branding/gdm-greeter.dconf-defaults ]; then
+    mkdir -p /etc/gdm3
+    cp /usr/share/heveros/branding/gdm-greeter.dconf-defaults /etc/gdm3/greeter.dconf-defaults
+    if [ -x /usr/share/gdm/generate-config ]; then
+        /usr/share/gdm/generate-config || true
+    elif command -v dconf >/dev/null 2>&1; then
+        mkdir -p /var/lib/gdm3
+        dconf compile /var/lib/gdm3/greeter-dconf-defaults /usr/share/gdm/dconf || true
+    fi
+fi
+
+# --- Calamares: heverOS branding ---
+if [ -f /etc/calamares/settings.conf ]; then
+    sed -i 's/^branding:.*/branding: heveros/' /etc/calamares/settings.conf
+fi
+
+# --- Plymouth boot theme ---
+if [ -f /usr/share/plymouth/themes/heveros/heveros.plymouth ]; then
+    mkdir -p /etc/plymouth
+    if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+        plymouth-set-default-theme heveros || true
+    fi
+    if [ ! -f /etc/plymouth/plymouthd.conf ]; then
+        printf '[Daemon]\nTheme=heveros\n' > /etc/plymouth/plymouthd.conf
+    elif ! grep -q '^Theme=heveros' /etc/plymouth/plymouthd.conf; then
+        if grep -q '^Theme=' /etc/plymouth/plymouthd.conf; then
+            sed -i 's/^Theme=.*/Theme=heveros/' /etc/plymouth/plymouthd.conf
+        elif grep -q '^\[Daemon\]' /etc/plymouth/plymouthd.conf; then
+            sed -i '/^\[Daemon\]/a Theme=heveros' /etc/plymouth/plymouthd.conf
+        else
+            printf '\n[Daemon]\nTheme=heveros\n' >> /etc/plymouth/plymouthd.conf
+        fi
+    fi
+    update-initramfs -u -k all >/dev/null 2>&1 || true
+fi
+
+# --- GRUB theme fonts (for the installed system) ---
+THEME_DIR=/usr/share/grub/themes/heveros
+if [ -d "$THEME_DIR" ] && command -v grub-mkfont >/dev/null 2>&1; then
+    REG=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+    BOLD=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+    if [ -f "$REG" ]; then
+        grub-mkfont -s 16 -n "DejaVu Sans Regular 16" \
+            -o "$THEME_DIR/dejavu-regular-16.pf2" "$REG" >/dev/null 2>&1 || true
+        grub-mkfont -s 20 -n "DejaVu Sans Regular 20" \
+            -o "$THEME_DIR/dejavu-regular-20.pf2" "$REG" >/dev/null 2>&1 || true
+    fi
+    if [ -f "$BOLD" ]; then
+        grub-mkfont -s 20 -n "DejaVu Sans Bold 20" \
+            -o "$THEME_DIR/dejavu-bold-20.pf2" "$BOLD" >/dev/null 2>&1 || true
+        grub-mkfont -s 24 -n "DejaVu Sans Bold 24" \
+            -o "$THEME_DIR/dejavu-bold-24.pf2" "$BOLD" >/dev/null 2>&1 || true
+    fi
+    if [ ! -f "$THEME_DIR/dejavu-regular-16.pf2" ] && [ -f "$THEME_DIR/theme.txt" ]; then
+        # Fall back to GRUB's built-in Unifont if font generation failed.
+        sed -i 's/DejaVu Sans Regular 16/Unifont Regular 16/g; s/DejaVu Sans Regular 20/Unifont Regular 16/g; s/DejaVu Sans Bold 20/Unifont Regular 16/g; s/DejaVu Sans Bold 24/Unifont Regular 16/g' \
+            "$THEME_DIR/theme.txt" || true
+    fi
+fi
+
+# --- KDE Plasma: default look and feel for new users ---
+if [ -f /usr/share/plasma/look-and-feel/org.heveros.desktop/metadata.json ]; then
+    mkdir -p /etc/xdg
+    if [ -f /etc/xdg/kdeglobals ]; then
+        if grep -q '^LookAndFeelPackage=' /etc/xdg/kdeglobals; then
+            sed -i 's/^LookAndFeelPackage=.*/LookAndFeelPackage=org.heveros.desktop/' /etc/xdg/kdeglobals
+        elif grep -q '^\[KDE\]' /etc/xdg/kdeglobals; then
+            sed -i '/^\[KDE\]/a LookAndFeelPackage=org.heveros.desktop' /etc/xdg/kdeglobals
+        else
+            printf '\n[KDE]\nLookAndFeelPackage=org.heveros.desktop\n' >> /etc/xdg/kdeglobals
+        fi
+    else
+        printf '[KDE]\nLookAndFeelPackage=org.heveros.desktop\n' > /etc/xdg/kdeglobals
+    fi
+fi
+
+# --- Terminal fox: fastfetch in interactive shells ---
+if [ -f /usr/share/heveros/motd ]; then
+    cp -f /usr/share/heveros/motd /etc/motd
+fi
+if [ -f /etc/bash.bashrc ] && ! grep -q 'heveros-fetch' /etc/bash.bashrc; then
+    cat >> /etc/bash.bashrc <<'EOF'
+
+# heverOS: show fox system info in interactive terminals
+if [ -t 1 ] && [ -x /usr/bin/heveros-fetch ] && [ "${HEVEROS_NO_FETCH:-0}" != "1" ] && [ -z "${HEVEROS_FETCH_SHOWN:-}" ]; then
+    /usr/bin/heveros-fetch
+fi
+EOF
+fi
+
+# --- Refresh desktop caches ---
+if command -v glib-compile-schemas >/dev/null 2>&1; then
+    glib-compile-schemas /usr/share/glib-2.0/schemas || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+fi
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database -q /usr/share/applications || true
+fi
+
+exit 0

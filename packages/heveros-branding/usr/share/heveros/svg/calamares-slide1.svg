@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241a3a"/>
+      <stop offset="0.55" stop-color="#171325"/>
+      <stop offset="1" stop-color="#0e0c16"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="20%" cy="50%" r="45%">
+      <stop offset="0" stop-color="#ff7a3c" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1b2f"/>
+      <stop offset="1" stop-color="#301c41"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffa14a"/>
+      <stop offset="1" stop-color="#ff5e3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)"/>
+  <circle cx="160" cy="240" r="260" fill="url(#glow)"/>
+  <circle cx="160" cy="240" r="205" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
+  <circle cx="160" cy="240" r="255" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="2"/>
+  <g transform="translate(160 240) scale(0.44) translate(-256 -256)">
+    <rect width="512" height="512" rx="116" fill="url(#badge)"/>
+    <path d="M256 168 C286 168 312 180 330 198 L372 118 L360 258 C360 334 314 386 256 408 C198 386 152 334 152 258 L140 118 L182 198 C200 180 226 168 256 168 Z" fill="url(#fur)"/>
+    <path d="M256 232 C292 232 316 258 316 292 C316 338 288 372 256 388 C224 372 196 338 196 292 C196 258 220 232 256 232 Z" fill="#ffe8d6"/>
+    <circle cx="226" cy="276" r="11" fill="#1b1b2f"/>
+    <circle cx="286" cy="276" r="11" fill="#1b1b2f"/>
+    <circle cx="230" cy="272" r="3.5" fill="#ffffff"/>
+    <circle cx="290" cy="272" r="3.5" fill="#ffffff"/>
+    <path d="M242 326 Q256 316 270 326 L256 348 Z" fill="#1b1b2f"/>
+    <path d="M256 348 L256 362" stroke="#1b1b2f" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <rect x="322" y="104" width="6" height="272" rx="3" fill="#ff8c3c"/>
+  <text x="352" y="166" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="34" font-weight="bold" fill="#ffb066">heverOS 0.2 «hever»</text>
+  <text x="352" y="212" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="19" fill="#ffe8d6">Дистрибутив на базе Debian 13 (trixie)</text>
+  <text x="352" y="278" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" fill="#ffb066">•</text>
+  <text x="372" y="278" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#d8d4e8">Три рабочих стола: GNOME, KDE Plasma, XFCE</text>
+  <text x="352" y="314" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" fill="#ffb066">•</text>
+  <text x="372" y="314" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#d8d4e8">Установщик Calamares и фирменный стиль с лисой</text>
+  <text x="352" y="350" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" fill="#ffb066">•</text>
+  <text x="372" y="350" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="16.5" fill="#d8d4e8">Firefox ESR, LibreOffice, VLC, Flatpak, кодеки</text>
+  <text x="352" y="408" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14" fill="#9d96ba">github.com/dmitricd926-art/heveros</text>
+</svg>

@@ -13,8 +13,8 @@ lb config noauto \
     --apt-indices false \
     --debian-installer none \
     --checksums sha256 \
-    --bootappend-live "boot=live components hostname=heveros username=user locales=ru_RU.UTF-8,en_US.UTF-8 keyboard-layouts=us,ru timezone=Europe/Moscow" \
-    --iso-application "heverOS 0.1 (hever)" \
+    --bootappend-live "boot=live components hostname=heveros username=user locales=ru_RU.UTF-8,en_US.UTF-8 keyboard-layouts=us,ru timezone=Europe/Moscow quiet splash" \
+    --iso-application "heverOS 0.2 (hever)" \
     --iso-publisher "heverOS Project; https://github.com/dmitricd926-art/heveros" \
     --iso-volume "HEVEROS" \
     "$@"

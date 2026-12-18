@@ -1,0 +1,7 @@
+# Keep GDM3 as the only display manager on the live image.
+# Copied before packages are installed; sddm/lightdm must not be pulled in
+# as Recommends of KDE/XFCE packages (kde-config-sddm is only an SDDM KCM).
+# The branding hook removes this pin so an installed system is unrestricted.
+Package: sddm lightdm slim lxdm xdm wdm kde-config-sddm
+Pin: version *
+Pin-Priority: -1

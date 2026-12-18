@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=heverOS Welcome
+Name[ru]=Добро пожаловать в heverOS
+Comment=heverOS live welcome and installer
+Comment[ru]=Приветствие heverOS и запуск установщика
+Exec=/usr/bin/heveros-welcome --autostart
+Icon=heveros-logo
+Terminal=false
+NoDisplay=true
+OnlyShowIn=GNOME;KDE;XFCE;
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3

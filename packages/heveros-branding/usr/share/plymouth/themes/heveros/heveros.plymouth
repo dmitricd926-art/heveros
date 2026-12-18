@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=heverOS
+Description=heverOS fox boot theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/heveros
+ScriptFile=/usr/share/plymouth/themes/heveros/heveros.script

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241a3a"/>
+      <stop offset="0.55" stop-color="#171325"/>
+      <stop offset="1" stop-color="#0e0c16"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#231a38"/>
+      <stop offset="1" stop-color="#15111f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)"/>
+  <text x="400" y="72" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="30" font-weight="bold" fill="#ffb066">Три рабочих стола — выбирайте на входе</text>
+
+  <rect x="36" y="118" width="222" height="262" rx="20" fill="url(#card)" stroke="#3a2d55" stroke-width="2"/>
+  <rect x="36" y="118" width="222" height="10" rx="5" fill="#ff8c3c"/>
+  <text x="147" y="178" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="27" font-weight="bold" fill="#ffe8d6">GNOME</text>
+  <text x="147" y="204" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14" fill="#ffb066">по умолчанию</text>
+  <text x="147" y="252" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">Тёмная тема и обои</text>
+  <text x="147" y="278" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">GNOME Software</text>
+  <text x="147" y="304" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">Nautilus · Firefox ESR</text>
+  <text x="147" y="330" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">GDM3 · Wayland</text>
+
+  <rect x="289" y="118" width="222" height="262" rx="20" fill="url(#card)" stroke="#3a2d55" stroke-width="2"/>
+  <rect x="289" y="118" width="222" height="10" rx="5" fill="#ff8c3c"/>
+  <text x="400" y="178" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="27" font-weight="bold" fill="#ffe8d6">KDE Plasma</text>
+  <text x="400" y="204" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14" fill="#ffb066">heverOS Look and Feel</text>
+  <text x="400" y="252" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">BreezeDark + акценты</text>
+  <text x="400" y="278" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">Discover · Dolphin</text>
+  <text x="400" y="304" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">Kate · Konsole · Ark</text>
+  <text x="400" y="330" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">KDE Connect · Okular</text>
+
+  <rect x="542" y="118" width="222" height="262" rx="20" fill="url(#card)" stroke="#3a2d55" stroke-width="2"/>
+  <rect x="542" y="118" width="222" height="10" rx="5" fill="#ff8c3c"/>
+  <text x="653" y="178" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="27" font-weight="bold" fill="#ffe8d6">XFCE</text>
+  <text x="653" y="204" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14" fill="#ffb066">лёгкий и быстрый</text>
+  <text x="653" y="252" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">Фирменные обои</text>
+  <text x="653" y="278" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">Thunar · xfce4-goodies</text>
+  <text x="653" y="304" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">xfce4-notifyd</text>
+  <text x="653" y="330" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="14.5" fill="#d8d4e8">xfce4-power-manager</text>
+
+  <text x="400" y="432" text-anchor="middle" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" fill="#d8d4e8">Firefox ESR · LibreOffice · VLC · Flatpak (Flathub) · кодеки</text>
+</svg>

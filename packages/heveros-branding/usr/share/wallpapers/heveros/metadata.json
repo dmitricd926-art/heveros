@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "heverOS Project"
+            }
+        ],
+        "Id": "heveros",
+        "License": "MIT",
+        "Name": "heverOS",
+        "Name[ru]": "heverOS"
+    }
+}
