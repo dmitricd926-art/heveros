@@ -17,6 +17,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Download ISO artifact
         env:
           GH_TOKEN: ${{ github.token }}
